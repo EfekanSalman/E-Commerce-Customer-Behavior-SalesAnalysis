@@ -1,0 +1,32 @@
+name: ML Ops Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v3
+      with:
+        python-version: "3.9"
+
+    - name: Install Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Smoke Test
+      # We could run pytest here. For now, just ensure scripts can be imported without error.
+      run: |
+        python src/api/main.py & PID=$! # Start the API in the background
+        sleep 5 # Wait 5 seconds
+        kill $PID # If no error occurred, terminate the process

@@ -4,37 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="cd1343f8-d88a-43cf-b108-aeda9d025c81" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/E-Commerce Customer Behavior &amp; Sales Analysis.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/EDA.ipynb" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/data/raw/ecommerce_customer_behavior_dataset_v2.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/main.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/routers.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/schemas.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/config.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/db/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domains/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domains/prediction_service.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/domains/training_service.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/ml/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/ml/evaluation.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/ml/feature_engineering.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/ml/model_training.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/ml/train_model.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/ml/tune_model.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/schemas/prediction.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/__init__.py" afterDir="false" />
+    <list default="true" id="cd1343f8-d88a-43cf-b108-aeda9d025c81" name="Changes" comment="Initial commit (Data Science is now over.)">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/db/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/pipeline.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/domains/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/domains/prediction_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/prediction_service.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/domains/training_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/stress_test.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ml/train_model.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ml/train_model.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/schemas/prediction.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/schemas/prediction.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,6 +34,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;EfekanSalman&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/EfekanSalman/E-Commerce-Customer-Behavior-SalesAnalysis&quot;,
+    &quot;accountId&quot;: &quot;a6e88455-fa85-4d24-95e2-65b6f9a556d4&quot;
+  }
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7
 }</component>
@@ -64,20 +57,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python.train_model.executor": "Run",
-    "Python.tune_model.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "master",
-    "last_opened_file_path": "/home/efekan/PycharmProjects/E-Commerce Customer Behavior & Sales Analysis"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.train_model.executor&quot;: &quot;Run&quot;,
+    &quot;Python.tune_model.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/efekan/PycharmProjects/E-Commerce Customer Behavior &amp; Sales Analysis&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$" />
@@ -153,6 +146,19 @@
       <option name="presentableId" value="Default" />
       <updated>1763464131469</updated>
     </task>
+    <task id="LOCAL-00001" summary="Initial commit (Data Science is now over.)">
+      <option name="closed" value="true" />
+      <created>1763574292151</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1763574292151</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Initial commit (Data Science is now over.)" />
+    <option name="LAST_COMMIT_MESSAGE" value="Initial commit (Data Science is now over.)" />
   </component>
 </project>

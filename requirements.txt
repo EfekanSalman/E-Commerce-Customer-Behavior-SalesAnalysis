@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pandas
+scikit-learn
+xgboost
+joblib
+optuna
+pydantic
+requests
+python-multipart
+mlflow
+prometheus-fastapi-instrumentator

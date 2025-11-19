@@ -1,72 +1,50 @@
-from pydantic import BaseModel, Field, validator
-from typing import Literal, Optional
+from pydantic import BaseModel, Field
+from typing import Literal
 
 
-# By using enum-like structures, we restrict the allowed values for categorical fields.
-# This prevents inputs like "Bursa " (with trailing space) or unknown categories.
-class GenderEnum(str):
-    MALE = "Male"
-    FEMALE = "Female"
+class PredictionInput(BaseModel):
+    # The features we used during the model training should be EXACTLY THE SAME.
+    # The order doesn't matter, but the names must be correct.
 
-
-class DeviceTypeEnum(str):
-    MOBILE = "Mobile"
-    DESKTOP = "Desktop"
-    TABLET = "Tablet"
-
-
-# Input Schema: Features required for the model to make predictions
-class CustomerBehaviorInput(BaseModel):
-    # We don’t use IDs inside the model, but keeping them is important for logging
-    # and traceability. They are not used in training but are included in the payload.
-    order_id: str = Field(..., description="Unique Order ID", example="ORD_000001-1")
-    customer_id: str = Field(..., description="Customer ID", example="CUST_00001")
-
-    # Numerical Field Validations
-    age: int = Field(..., ge=10, le=100, description="Customer age (between 10–100)")
-    session_duration_minutes: int = Field(..., ge=0, description="Session duration (minutes)")
+    age: int = Field(..., ge=10, le=100, description="Customer Age (10-100)")
+    gender: Literal["Male", "Female", "Other"] = Field(..., description="Gender")
+    city: str = Field(..., min_length=2, description="City Name")
+    product_category: str = Field(..., description="Category of product purchased")
+    unit_price: float = Field(..., ge=0, description="Price of single unit")
+    quantity: int = Field(..., ge=1, description="Number of items")
+    discount_amount: float = Field(0.0, ge=0, description="Discount applied")
+    total_amount: float = Field(..., ge=0, description="Total transaction amount")
+    payment_method: str = Field(..., description="Credit Card, Digital Wallet, etc.")
+    device_type: Literal["Mobile", "Desktop", "Tablet"] = Field(..., description="Device used")
+    session_duration_minutes: float = Field(..., ge=0, description="Time spent on app")
     pages_viewed: int = Field(..., ge=0, description="Number of pages viewed")
-    total_amount: float = Field(..., ge=0, description="Total cart amount")
-    delivery_time_days: int = Field(..., ge=0, description="Delivery time (days)")
+    delivery_time_days: int = Field(..., ge=0, description="Delivery time in days")
 
-    # Categorical Fields
-    gender: Literal["Male", "Female"]
-    city: str = Field(..., min_length=2, description="City name")
-    payment_method: str
-    device_type: Literal["Mobile", "Desktop", "Tablet"]
-    is_returning_customer: bool
-
-    # Date field will come as a string; internally it will be converted to datetime if needed
-    order_date: str = Field(
-        ...,
-        pattern=r"^\d{4}-\d{2}-\d{2}$",
-        description="Date in YYYY-MM-DD format"
-    )
+    # We don't use it in the model, but we can keep it for logging purposes, optional.
+    # order_id: Optional[str] = None
 
     class Config:
-        # Tells Pydantic how to display example data in documentation
+        # Sample data to be displayed in Swagger UI
         schema_extra = {
             "example": {
-                "order_id": "ORD_12345",
-                "customer_id": "CUST_999",
-                "order_date": "2023-10-25",
-                "age": 35,
-                "gender": "Female",
+                "age": 30,
+                "gender": "Male",
                 "city": "Istanbul",
-                "total_amount": 450.50,
+                "product_category": "Electronics",
+                "unit_price": 1500.0,
+                "quantity": 1,
+                "discount_amount": 100.0,
+                "total_amount": 1400.0,
+                "payment_method": "Credit Card",
                 "device_type": "Mobile",
-                "session_duration_minutes": 12,
-                "pages_viewed": 5,
-                "is_returning_customer": True,
-                "delivery_time_days": 3,
-                "payment_method": "Credit Card"
+                "session_duration_minutes": 15.5,
+                "pages_viewed": 8,
+                "delivery_time_days": 3
             }
         }
 
 
-# Output Schema: The response returned by the API
 class PredictionOutput(BaseModel):
-    order_id: str
     predicted_rating: int
-    prediction_probability: float  # Confidence score from the model
-    risk_flag: bool  # Automatically True if predicted rating is low (1–2)
+    model_version: str
+    status: str
